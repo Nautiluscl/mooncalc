@@ -3,7 +3,7 @@
 // `npm run version`, que cambia el nombre de la copia; el navegador la descarga
 // entera y la usa en la siguiente visita.
 
-const COPIA = "mooncalc-bc261295f1";
+const COPIA = "mooncalc-a2b0d8470d";
 const ARCHIVOS = [
   "./", "estilo.css", "tema.js", "app.js", "astro.js", "tablas.js", "fechas.js", "planificador.js",
   "config.js", "manifest.webmanifest", "iconos/mooncalc.svg", "iconos/icono-192.png",

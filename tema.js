@@ -1,10 +1,8 @@
 // Aplica el modo claro u oscuro antes de dibujar la página, para que no
 // parpadee. Se carga como guion normal, no como módulo.
 //
-// Sin elección guardada se sigue el modo del sistema.
+// Sin elección guardada se usa el modo oscuro.
 (() => {
-  const sistema = matchMedia("(prefers-color-scheme: dark)");
-
   function guardado() {
     try {
       return JSON.parse(localStorage.getItem("mooncalc"))?.tema;
@@ -13,10 +11,9 @@
     }
   }
 
-  // Recibe "claro", "oscuro" o null y devuelve el modo aplicado.
+  // Devuelve el modo aplicado.
   window.aplicarTema = (elegido) => {
-    let tema = sistema.matches ? "oscuro" : "claro";
-    if (elegido === "claro" || elegido === "oscuro") tema = elegido;
+    const tema = elegido === "claro" ? "claro" : "oscuro";
     document.documentElement.dataset.tema = tema;
     document
       .querySelector('meta[name="theme-color"]')

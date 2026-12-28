@@ -457,7 +457,6 @@ for (const tema of ["claro", "oscuro"]) {
     if (!Config.guardar(config)) avisar("El navegador no permite guardar: los cambios se perderán al cerrar.");
   });
 }
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", mostrarTema);
 $("anterior").addEventListener("click", () => cambiarMes(-1));
 $("siguiente").addEventListener("click", () => cambiarMes(1));
 $("hoy").addEventListener("click", () => {

@@ -12,8 +12,7 @@ const lugar = (id, nombre, latitud, longitud) => ({
 
 export const inicial = () => ({
   version: 1,
-  // "claro", "oscuro" o null, que sigue al sistema.
-  tema: null,
+  tema: "oscuro",
   lugarActivo: 1,
   criterios: {
     usarHoras: true,
