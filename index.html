@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Mooncalc</title>
+  <meta name="description" content="Calendario lunar para planificar salidas de astrofotografía">
+  <meta name="theme-color" content="#303654">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/mooncalc.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/apple-180.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-calendario" aria-controls="calendario">Calendario</button>
+      <button role="tab" id="tab-sabados" aria-controls="sabados">Fines de semana</button>
+      <button role="tab" id="tab-ajustes" aria-controls="ajustes">Configuración</button>
+    </nav>
+    <label class="lugar">Lugar <select id="lugar"></select></label>
+    <p id="aviso" role="status"></p>
+  </header>
+
+  <main>
+    <section id="calendario" role="tabpanel" aria-labelledby="tab-calendario" hidden>
+      <div class="navegacion">
+        <button id="anterior" aria-label="Mes anterior">‹</button>
+        <button id="siguiente" aria-label="Mes siguiente">›</button>
+        <button id="hoy">Hoy</button>
+        <h1 id="titulo-mes" aria-live="polite"></h1>
+      </div>
+      <div id="dias-semana" aria-hidden="true"></div>
+      <div id="mes"></div>
+      <p class="leyenda">
+        <span><i class="muestra apto"></i>Adecuado para astrofotografía</span>
+        <span><i class="muestra finde"></i>Fin de semana</span>
+        <span id="horizonte-actual"></span>
+      </p>
+    </section>
+
+    <section id="sabados" role="tabpanel" aria-labelledby="tab-sabados" hidden>
+      <h1>Noches de sábado a domingo favorables, próximos 12 meses</h1>
+      <p id="resumen"></p>
+      <ul id="lista-sabados"></ul>
+    </section>
+
+    <section id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" hidden>
+      <form id="form-lugar" autocomplete="off" novalidate>
+        <h1>Lugar</h1>
+        <div class="acciones">
+          <button type="button" id="agregar">Agregar lugar</button>
+          <button type="button" id="ubicar">Usar mi ubicación</button>
+          <button type="button" id="borrar">Borrar este lugar</button>
+        </div>
+        <div class="campos">
+          <label>Nombre <input name="nombre" maxlength="80"></label>
+          <label>Latitud (sur negativo) <input name="latitud" inputmode="text"></label>
+          <label>Longitud (oeste negativo) <input name="longitud" inputmode="text"></label>
+          <label>Zona horaria <input name="zona" list="zonas" autocapitalize="off" spellcheck="false"></label>
+          <datalist id="zonas"></datalist>
+        </div>
+        <fieldset>
+          <legend>Horizonte bloqueado, en grados</legend>
+          <div class="cardinales">
+            <label>Norte <input name="norte" inputmode="decimal"></label>
+            <label>Este <input name="este" inputmode="decimal"></label>
+            <label>Sur <input name="sur" inputmode="decimal"></label>
+            <label>Oeste <input name="oeste" inputmode="decimal"></label>
+          </div>
+          <p class="nota">Altura de cerros o edificios en cada dirección, de 0 a 80. Entre dos puntos cardinales se interpola.</p>
+        </fieldset>
+      </form>
+
+      <form id="form-criterios" autocomplete="off" novalidate>
+        <h1>Criterios para marcar una noche en verde</h1>
+        <div class="criterio">
+          <label><input type="checkbox" name="usarHoras"> Horas mínimas sin Luna</label>
+          <input name="horasMinimas" inputmode="decimal" aria-label="Horas mínimas sin Luna, valor"> h
+        </div>
+        <div class="criterio">
+          <label><input type="checkbox" name="usarIluminacion"> Iluminación máxima de la Luna</label>
+          <input name="iluminacionMaxima" inputmode="decimal" aria-label="Iluminación máxima, valor"> %
+        </div>
+        <fieldset id="combinacion">
+          <legend>Si ambos están activos</legend>
+          <label><input type="radio" name="combinacion" value="ambos"> Deben cumplirse ambos</label>
+          <label><input type="radio" name="combinacion" value="alguno"> Basta con uno</label>
+        </fieldset>
+        <p class="nota">La iluminación se mide en el punto medio de la noche astronómica. Una noche sin oscuridad astronómica nunca se marca. La configuración se guarda solo en este dispositivo.</p>
+        <p class="nota">En iPhone y iPad, agrega Mooncalc a la pantalla de inicio antes de configurarla: Safari borra los datos de las páginas que no usas durante 7 días.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="flotante" aria-hidden="true" hidden></div>
+  <dialog id="detalle" aria-label="Detalle del día">
+    <div id="detalle-contenido"></div>
+    <form method="dialog"><button>Cerrar</button></form>
+  </dialog>
+  <noscript>Mooncalc necesita JavaScript para calcular el calendario.</noscript>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test pruebas/calculos.test.js pruebas/copia.test.js",
+    "version": "node pruebas/copia.js" }
+}
