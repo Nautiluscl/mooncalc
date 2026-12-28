@@ -12,6 +12,8 @@ const lugar = (id, nombre, latitud, longitud) => ({
 
 export const inicial = () => ({
   version: 1,
+  // "claro", "oscuro" o null, que sigue al sistema.
+  tema: null,
   lugarActivo: 1,
   criterios: {
     usarHoras: true,
@@ -61,6 +63,7 @@ export function normalizar(dato) {
   if (d.combinacion === "alguno") c.combinacion = "alguno";
 
   const config = { ...base, criterios: c, lugares: lugares.length ? lugares : base.lugares };
+  if (dato.tema === "claro" || dato.tema === "oscuro") config.tema = dato.tema;
   config.lugarActivo = config.lugares.some((l) => l.id === dato.lugarActivo)
     ? dato.lugarActivo
     : config.lugares[0].id;

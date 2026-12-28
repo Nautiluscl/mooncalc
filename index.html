@@ -11,6 +11,7 @@
   <link rel="icon" href="iconos/mooncalc.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="iconos/apple-180.png">
   <link rel="stylesheet" href="estilo.css">
+  <script src="tema.js"></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -20,7 +21,17 @@
       <button role="tab" id="tab-sabados" aria-controls="sabados">Fines de semana</button>
       <button role="tab" id="tab-ajustes" aria-controls="ajustes">Configuración</button>
     </nav>
-    <label class="lugar">Lugar <select id="lugar"></select></label>
+    <div class="derecha">
+      <label class="lugar">Lugar <select id="lugar"></select></label>
+      <div class="temas" role="group" aria-label="Modo de color">
+        <button id="tema-claro" aria-label="Modo claro" title="Modo claro">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        </button>
+        <button id="tema-oscuro" aria-label="Modo oscuro" title="Modo oscuro">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </div>
     <p id="aviso" role="status"></p>
   </header>
 

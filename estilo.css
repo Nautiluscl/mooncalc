@@ -2,8 +2,17 @@
   --fondo: #f8f8f8; --panel: #fff; --texto: #23262f; --suave: #555a69; --borde: #cdd0d8;
   --apto: #beeebe; --finde: #dee6fa; --texto-finde: #2d4baf; --hoy: #d76e14;
   --cumple: #19732d; --error: #b4281e; --activo: #303654;
-  --luna-oscura: #3e4252; --luna-clara: #ffeeaa;
+  --luna-oscura: #3e4252; --luna-clara: #ffeeaa; --luna-borde: #3e4252;
+  --fondo-error: #fdeceb; --sombra: #0003;
   color-scheme: light;
+}
+:root[data-tema="oscuro"] {
+  --fondo: #14161c; --panel: #23262f; --texto: #e8eaf0; --suave: #a8aebd; --borde: #3e4352;
+  --apto: #2c683c; --finde: #2a3558; --texto-finde: #b0c5ff; --hoy: #ff9a3c;
+  --cumple: #7ddc93; --error: #ff9a8f; --activo: #5f6fb4;
+  --luna-oscura: #0e1016; --luna-borde: #8b93a8;
+  --fondo-error: #452523; --sombra: #000a;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -32,9 +41,14 @@ header {
 nav { display: flex; gap: 4px; }
 nav button { border-color: transparent; }
 nav button[aria-selected="true"] { background: var(--activo); color: #fff; }
+.derecha { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.temas { display: flex; gap: 2px; }
+.temas button { width: 40px; padding: 0; display: grid; place-items: center; border-color: transparent; }
+.temas button[aria-pressed="true"] { background: var(--activo); color: #fff; }
+.temas svg { width: 22px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lugar { display: flex; align-items: center; gap: 8px; color: var(--suave); min-width: 0; }
 .lugar select { color: var(--texto); max-width: 240px; text-overflow: ellipsis; }
-#aviso { flex-basis: 100%; margin: 0; padding: 8px 12px; border-radius: 8px; background: #fdeceb; color: var(--error); }
+#aviso { flex-basis: 100%; margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--fondo-error); color: var(--error); }
 
 #aviso:empty { padding: 0; margin-top: -8px; }
 
@@ -68,14 +82,14 @@ main {
 .luna { display: block; aspect-ratio: 1; }
 .luna .disco { fill: var(--luna-oscura); }
 .luna .luz { fill: var(--luna-clara); }
-.luna .borde { fill: none; stroke: var(--luna-oscura); stroke-width: 3; }
+.luna .borde { fill: none; stroke: var(--luna-borde); stroke-width: 3; }
 
 .leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; font-size: .85rem; color: var(--suave); }
 .muestra { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border: 1px solid var(--borde); border-radius: 4px; vertical-align: -2px; }
 .muestra.apto { background: var(--apto); }
 .muestra.finde { background: var(--finde); }
 
-#flotante, dialog { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 6px 24px #0003; }
+#flotante, dialog { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; box-shadow: 0 6px 24px var(--sombra); }
 #flotante { position: fixed; z-index: 3; top: 0; left: 0; width: max-content; max-width: 420px; padding: 12px 14px; font-size: .88rem; pointer-events: none; }
 dialog { width: min(440px, calc(100vw - 24px)); padding: 16px; color: inherit; }
 dialog::backdrop { background: #0006; }
@@ -104,7 +118,7 @@ dialog form button { width: 100%; }
 .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .campos label, .cardinales label { display: grid; gap: 4px; }
 input { width: 100%; }
-input[aria-invalid="true"] { border-color: var(--error); background: #fdeceb; }
+input[aria-invalid="true"] { border-color: var(--error); background: var(--fondo-error); }
 fieldset { margin: 16px 0 0; border: 1px solid var(--borde); border-radius: 8px; min-width: 0; }
 .cardinales { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .criterio { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
@@ -130,7 +144,8 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin:
   header { padding-top: max(8px, env(safe-area-inset-top)); }
   nav { width: 100%; }
   nav button { flex: 1; padding: 6px 4px; font-size: .92rem; }
-  .lugar { width: 100%; }
+  .derecha { width: 100%; }
+  .lugar { flex: 1; }
   .lugar select { flex: 1; max-width: none; min-width: 0; }
   main { padding: 10px max(6px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
   .leyenda, #sabados, #ajustes, .navegacion { padding-inline: 6px; }

@@ -410,7 +410,13 @@ function usarUbicacion() {
 
 // --- General ------------------------------------------------------------
 
+function mostrarTema() {
+  const tema = window.aplicarTema(config.tema);
+  for (const t of ["claro", "oscuro"]) $(`tema-${t}`).setAttribute("aria-pressed", t === tema);
+}
+
 function mostrar() {
+  mostrarTema();
   ocultarFlotante();
   $("lugar").replaceChildren(...config.lugares.map((l) => crear("option", { value: l.id }, l.nombre)));
   $("lugar").value = config.lugarActivo;
@@ -444,6 +450,14 @@ $("lugar").addEventListener("change", (e) => {
   config.lugarActivo = Number(e.target.value);
   cambiarLugar();
 });
+for (const tema of ["claro", "oscuro"]) {
+  $(`tema-${tema}`).addEventListener("click", () => {
+    config.tema = tema;
+    mostrarTema();
+    if (!Config.guardar(config)) avisar("El navegador no permite guardar: los cambios se perderán al cerrar.");
+  });
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", mostrarTema);
 $("anterior").addEventListener("click", () => cambiarMes(-1));
 $("siguiente").addEventListener("click", () => cambiarMes(1));
 $("hoy").addEventListener("click", () => {

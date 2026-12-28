@@ -8,6 +8,7 @@ Calendario lunar para planificar salidas de astrofotografía. Funciona en el nav
 - El detalle incluye la duración de la noche astronómica y el tiempo sin Luna.
 - La pestaña Fines de semana lista las noches de sábado favorables de los próximos 12 meses.
 - Cada lugar guarda sus coordenadas, su zona horaria y los grados de horizonte bloqueados al norte, este, sur y oeste.
+- Modo claro y oscuro, con los íconos de sol y luna. Al principio sigue el modo de tu dispositivo.
 - En el teléfono puedes agregarla a la pantalla de inicio y usarla sin internet.
 
 La configuración queda guardada en tu navegador. La página no envía datos a ningún servidor.

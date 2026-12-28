@@ -142,4 +142,6 @@ test("configuración guardada", () => {
   assert.equal(c.lugares[0].horizonte.norte, 5);
   assert.equal(c.criterios.horasMinimas, 4);
   assert.equal(c.lugarActivo, 2);
+  assert.equal(normalizar({ ...inicial(), tema: "oscuro" }).tema, "oscuro");
+  assert.equal(normalizar({ ...inicial(), tema: "azul" }).tema, null);
 });
