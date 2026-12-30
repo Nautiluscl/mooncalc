@@ -1,14 +1,17 @@
-// Página: dibuja el calendario, los fines de semana y la configuración.
+// Página: dibuja el calendario, los fines de semana y la configuración, y
+// reparte las pestañas.
 
 import { nombreFase } from "./astro.js";
+import { crearBuscador } from "./buscador.js";
 import * as Config from "./config.js";
+import { $, crear, opcion, svg } from "./dom.js";
+import { mostrarEquipo } from "./equipo.js";
 import * as F from "./fechas.js";
 import {
   calcularMes, calcularSabados, MESES_BUSQUEDA, pendientes,
 } from "./planificador.js";
 
-const $ = (id) => document.getElementById(id);
-const PESTANAS = ["calendario", "sabados", "ajustes"];
+const PESTANAS = ["calendario", "sabados", "objetos", "ajustes"];
 // Fuera de este rango la diferencia TT − UTC constante deja de ser razonable.
 const PRIMER_MES = F.fecha(2000, 0, 1);
 const ULTIMO_MES = F.fecha(2099, 11, 1);
@@ -19,13 +22,6 @@ let pestana = "calendario";
 let mesElegido = null;
 
 // --- Utilidades ---------------------------------------------------------
-
-function crear(etiqueta, atributos = {}, ...hijos) {
-  const nodo = document.createElement(etiqueta);
-  for (const [clave, valor] of Object.entries(atributos)) nodo.setAttribute(clave, valor);
-  nodo.append(...hijos);
-  return nodo;
-}
 
 function avisar(texto) {
   $("aviso").textContent = texto;
@@ -64,11 +60,6 @@ function luna({ iluminacion: k, elongacion }, latitud) {
   const R = 47;
   // En el hemisferio sur la Luna creciente se ve iluminada por la izquierda.
   const derecha = elongacion < 180 === latitud >= 0;
-  const svg = (nombre, atributos) => {
-    const nodo = document.createElementNS("http://www.w3.org/2000/svg", nombre);
-    for (const [clave, valor] of Object.entries(atributos)) nodo.setAttribute(clave, valor);
-    return nodo;
-  };
   const raiz = svg("svg", { viewBox: "-50 -50 100 100", class: "luna", "aria-hidden": "true" });
   // Limbo derecho de arriba abajo y vuelta por el terminador, que es media elipse.
   const semieje = Math.abs(1 - 2 * k) * R;
@@ -144,11 +135,11 @@ function moverFlotante(evento) {
   caja.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
 }
 
-// Con ratón, el detalle sigue al cursor; al tocar o pulsar Intro se abre fijo.
-function conDetalle(boton, dia, zona) {
+// Con ratón, el detalle sigue al cursor; `pista` dice qué hace el clic.
+function conDetalle(boton, dia, zona, pista) {
   boton.addEventListener("pointerenter", (e) => {
     if (e.pointerType !== "mouse") return;
-    $("flotante").replaceChildren(ficha(dia, zona));
+    $("flotante").replaceChildren(ficha(dia, zona), crear("p", { class: "pista" }, pista));
     $("flotante").hidden = false;
     moverFlotante(e);
   });
@@ -161,7 +152,18 @@ function conDetalle(boton, dia, zona) {
 function abrirDetalle(dia, zona) {
   ocultarFlotante();
   $("detalle-contenido").replaceChildren(ficha(dia, zona));
+  $("ver-objetos").onclick = () => {
+    $("detalle").close();
+    irAObjetos(dia.fecha);
+  };
   $("detalle").showModal();
+}
+
+function irAObjetos(fecha) {
+  buscador.elegirNoche(fecha);
+  elegirPestana("objetos");
+  // El día pulsado queda oculto y perdería el foco.
+  $("tab-objetos").focus({ preventScroll: true });
 }
 
 // --- Calendario ---------------------------------------------------------
@@ -194,8 +196,13 @@ function celda(dia, fechaHoy, lugar) {
   crear("b", {}, String(numero)),
   luna(dia.noche.fase, lugar.latitud),
   crear("div", { class: "horas" }, linea("Salida", "↑", dia.salidas), linea("Puesta", "↓", dia.puestas)));
-  conDetalle(boton, dia, lugar.zona);
-  boton.addEventListener("click", () => abrirDetalle(dia, lugar.zona));
+  conDetalle(boton, dia, lugar.zona, "Haz clic para buscar objetos esta noche");
+  // Con ratón el detalle ya está a la vista. Al tocar o pulsar Intro se abre
+  // fijo, con un botón que lleva a los objetos.
+  boton.addEventListener("click", (e) => {
+    if (e.pointerType === "mouse") irAObjetos(dia.fecha);
+    else abrirDetalle(dia, lugar.zona);
+  });
   return boton;
 }
 
@@ -268,7 +275,7 @@ function mostrarSabados() {
       dato("Noche astronómica", F.duracion(d.noche.horasAstronomicas)),
       dato("Sin Luna", F.duracion(d.noche.horasSinLuna)),
       dato("Tramos sin Luna", d.noche.sinLuna.map((t) => `${hora(t.inicio)} a ${hora(t.fin)}`).join(", ")));
-    conDetalle(boton, d, lugar.zona);
+    conDetalle(boton, d, lugar.zona, "Haz clic para ver el mes en el calendario");
     boton.addEventListener("click", () => {
       mesElegido = d.fecha;
       elegirPestana("calendario");
@@ -304,6 +311,14 @@ function quitarError(campo) {
   campo.removeAttribute("aria-describedby");
 }
 
+function marcarError(campo, error) {
+  campo.setAttribute("aria-invalid", "true");
+  campo.setAttribute("aria-describedby", "aviso");
+  avisar(error);
+}
+
+const equipo = { config: () => config, guardar: aplicarCambios, error: marcarError, sinError: quitarError };
+
 // Lo escrito en un campo con error se conserva para corregirlo.
 function mostrarAjustes() {
   const lugares = $("form-lugar").elements;
@@ -327,6 +342,7 @@ function mostrarAjustes() {
   criterios.combinacion.value = c.combinacion;
   $("combinacion").disabled = !(c.usarHoras && c.usarIluminacion);
   $("borrar").disabled = config.lugares.length < 2;
+  mostrarEquipo(equipo);
 }
 
 function alCambiarCampo({ target: campo }) {
@@ -350,9 +366,7 @@ function alCambiarCampo({ target: campo }) {
     config.criterios[name] = campo.checked;
   }
   if (error) {
-    campo.setAttribute("aria-invalid", "true");
-    campo.setAttribute("aria-describedby", "aviso");
-    avisar(error);
+    marcarError(campo, error);
     return;
   }
   quitarError(campo);
@@ -408,6 +422,10 @@ function usarUbicacion() {
   );
 }
 
+// --- Objetos ------------------------------------------------------------
+
+const buscador = crearBuscador({ config: () => config, sitio, guardar: aplicarCambios, avisar, error: marcarError });
+
 // --- General ------------------------------------------------------------
 
 function mostrarTema() {
@@ -418,7 +436,7 @@ function mostrarTema() {
 function mostrar() {
   mostrarTema();
   ocultarFlotante();
-  $("lugar").replaceChildren(...config.lugares.map((l) => crear("option", { value: l.id }, l.nombre)));
+  $("lugar").replaceChildren(...config.lugares.map((l) => opcion(l.id, l.nombre)));
   $("lugar").value = config.lugarActivo;
   for (const p of PESTANAS) {
     const visible = p === pestana;
@@ -426,7 +444,7 @@ function mostrar() {
     $(`tab-${p}`).setAttribute("aria-selected", visible);
     $(`tab-${p}`).tabIndex = visible ? 0 : -1;
   }
-  ({ calendario: mostrarCalendario, sabados: mostrarSabados, ajustes: mostrarAjustes })[pestana]();
+  ({ calendario: mostrarCalendario, sabados: mostrarSabados, objetos: () => buscador.mostrar(), ajustes: mostrarAjustes })[pestana]();
 }
 
 function elegirPestana(nueva) {
@@ -474,8 +492,8 @@ $("borrar").addEventListener("click", () => {
   cambiarLugar();
 });
 $("ubicar").addEventListener("click", usarUbicacion);
-for (const id of ["form-lugar", "form-criterios"]) {
-  $(id).addEventListener("change", alCambiarCampo);
+for (const id of ["form-lugar", "form-criterios"]) $(id).addEventListener("change", alCambiarCampo);
+for (const id of ["form-lugar", "form-equipo", "form-criterios"]) {
   $(id).addEventListener("submit", (e) => e.preventDefault());
 }
 $("detalle").addEventListener("click", (e) => {
@@ -494,13 +512,14 @@ addEventListener("pageshow", (e) => {
 $("dias-semana").replaceChildren(...F.DIAS.map((d, i) =>
   crear("span", i >= 5 ? { class: "finde" } : {}, mayuscula(d))));
 $("zonas").replaceChildren(...(Intl.supportedValuesOf?.("timeZone") ?? []).map((z) =>
-  crear("option", { value: z })));
+  opcion(z, "")));
 mostrar();
 
 // Para que "hoy" avance aunque la página quede abierta.
 let ultimoHoy = hoy();
 setInterval(() => {
-  if (hoy() === ultimoHoy || pestana === "ajustes") return;
+  if (pestana === "objetos") buscador.actualizar();
+  if (hoy() === ultimoHoy || pestana === "ajustes" || pestana === "objetos") return;
   ultimoHoy = hoy();
   mostrar();
 }, 60000);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
   <title>Mooncalc</title>
-  <meta name="description" content="Calendario lunar para planificar salidas de astrofotografía">
+  <meta name="description" content="Calendario lunar y buscador de objetos para planificar salidas de astrofotografía">
   <meta name="theme-color" content="#23262f">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="iconos/mooncalc.svg" type="image/svg+xml">
@@ -19,6 +19,7 @@
     <nav role="tablist" aria-label="Secciones">
       <button role="tab" id="tab-calendario" aria-controls="calendario">Calendario</button>
       <button role="tab" id="tab-sabados" aria-controls="sabados">Fines de semana</button>
+      <button role="tab" id="tab-objetos" aria-controls="objetos">Objetos</button>
       <button role="tab" id="tab-ajustes" aria-controls="ajustes">Configuración</button>
     </nav>
     <div class="derecha">
@@ -58,6 +59,58 @@
       <ul id="lista-sabados"></ul>
     </section>
 
+    <section id="objetos" role="tabpanel" aria-labelledby="tab-objetos" hidden>
+      <div class="panel-lista">
+        <form id="filtros" autocomplete="off">
+          <label class="ancho">Buscar <input name="texto" type="search" placeholder="M 42, NGC 5139, Orión…"></label>
+          <div class="noche-elegida ancho">
+            <button type="button" id="noche-anterior" aria-label="Noche anterior">‹</button>
+            <label>Noche del <input name="fecha" type="date" min="2000-01-01" max="2099-12-31"></label>
+            <button type="button" id="noche-siguiente" aria-label="Noche siguiente">›</button>
+            <button type="button" id="esta-noche">Esta noche</button>
+          </div>
+          <label>Tipo <select name="tipo"><option value="">Todos</option></select></label>
+          <label>Constelación <select name="con"><option value="">Todas</option></select></label>
+          <label>Tamaño en tu sensor
+            <select name="tamano">
+              <option value="">Todos</option>
+              <option value="medio">Llena el encuadre</option>
+              <option value="chico">Pequeño</option>
+              <option value="mosaico">Requiere mosaico</option>
+            </select>
+          </label>
+          <label>Altura mínima (°) <input name="alturaMinima" inputmode="decimal"></label>
+          <label class="ancho">Ordenar por
+            <select name="orden">
+              <option value="propuestos">Mejores para tu equipo</option>
+              <option value="utiles">Horas útiles</option>
+              <option value="altura">Altura máxima en la noche</option>
+              <option value="tamano">Tamaño</option>
+              <option value="magnitud">Magnitud</option>
+            </select>
+          </label>
+        </form>
+        <p id="resumen-objetos" class="nota" aria-live="polite"></p>
+        <ul id="lista-objetos"></ul>
+        <p id="sin-objetos" hidden>Ningún objeto cumple los filtros. Prueba con otra noche o baja la altura mínima.</p>
+        <button type="button" id="mas-objetos">Mostrar más</button>
+        <p class="nota">Catálogo basado en <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a>, con datos modificados y objetos agregados de VizieR, SIMBAD y Stellarium. Se comparte con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC-BY-SA 4.0</a>.</p>
+        <p class="nota">Fotos: <a href="https://archive.stsci.edu/dss/copyright.html">Digitized Sky Survey</a>, STScI/NASA, coloreadas por el CDS y recortadas para esta página. Solo uso no comercial, con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.</p>
+      </div>
+      <article id="ficha-objeto" aria-label="Ficha del objeto">
+        <p id="ficha-vacia" class="nota">Elige un objeto para ver su altura durante la noche y simular el encuadre.</p>
+        <div id="contenido-ficha" hidden>
+          <button type="button" id="volver-lista">‹ Volver a la lista</button>
+          <h1 id="titulo-objeto"></h1>
+          <p id="tipo-objeto" class="nota"></p>
+          <div id="grafico-objeto"></div>
+          <dl id="datos-objeto" class="datos"></dl>
+          <div id="encuadre-objeto"></div>
+          <p class="nota">Horas útiles: noche astronómica, sin Luna, con el objeto sobre la altura mínima y el horizonte bloqueado.</p>
+        </div>
+      </article>
+    </section>
+
     <section id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" hidden>
       <form id="form-lugar" autocomplete="off" novalidate>
         <h1>Lugar</h1>
@@ -85,6 +138,12 @@
         </fieldset>
       </form>
 
+      <form id="form-equipo" autocomplete="off" novalidate>
+        <h1>Equipo</h1>
+        <div id="equipo"></div>
+        <p class="nota">Las medidas son del sensor, no del cuerpo de la cámara. El píxel de las DSLR cambia según el modelo: ajústalo al tuyo.</p>
+      </form>
+
       <form id="form-criterios" autocomplete="off" novalidate>
         <h1>Criterios para marcar una noche en verde</h1>
         <div class="criterio">
@@ -109,7 +168,10 @@
   <div id="flotante" aria-hidden="true" hidden></div>
   <dialog id="detalle" aria-label="Detalle del día">
     <div id="detalle-contenido"></div>
-    <form method="dialog"><button>Cerrar</button></form>
+    <form method="dialog">
+      <button type="button" id="ver-objetos">Ver objetos de esta noche</button>
+      <button>Cerrar</button>
+    </form>
   </dialog>
   <noscript>Mooncalc necesita JavaScript para calcular el calendario.</noscript>
 </body>

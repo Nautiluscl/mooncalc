@@ -1,0 +1,122 @@
+id;nombre;otros;tipo;con;ra;dec;mayor;menor;angulo;mag;fuente
+Sh2-1;Nebulosa de Pi Scorpii;vdB 99|Pi Scorpii Nebula;reflexion;Sco;239.7134;-26.1205;150.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-9;Nebulosa de Sigma Scorpii;vdB 104|Ced 130|Sigma Scorpii Nebula|Al Niyat;emision;Sco;245.2954;-25.5894;80.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-27;Nebulosa de Zeta Ophiuchi;Zeta Ophiuchi Nebula;emision;Oph;249.3018;-10.5697;480.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-54;;NGC 6604|RCW 167;emision;Ser;274.4715;-11.73;140.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-82;Pequeña Capullo;Little Cocoon Nebula;emision;Sge;292.5866;18.2755;9.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-101;Nebulosa del Tulipán;Ced 173|Tulip Nebula;emision;Cyg;299.9898;35.291;20.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-106;Ángel de Nieve Celeste;Celestial Snow Angel;emision;Cyg;306.8654;37.397;3.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-112;;;emision;Cyg;308.46;45.6597;15.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-115;;;emision;Cyg;308.6418;46.8779;50.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-119;;LBN 391;emision;Cyg;319.6076;43.9377;160.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-126;;LBN 428;emision;Lac;338.3647;38.5821;160.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-129;Nebulosa del Murciélago Volador;Ou4|Nebulosa del Calamar|Flying Bat Nebula|Squid Nebula;emision;Cep;317.9374;59.9612;140.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-132;Nebulosa del León;LBN 473|Lion Nebula;emision;Cep;334.6988;56.1347;90.0;;;;Sharpless 1959, VizieR VII/20
+vdB 141;Nebulosa Fantasma;Sh2-136|Ghost Nebula;reflexion;Cep;319.1097;68.2602;8.4;;;;van den Bergh 1966, VizieR VII/21 (doble del radio máximo)
+Sh2-140;;;emision;Cep;334.7828;63.2853;30.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-157;Nebulosa de la Pinza de Langosta;Lobster Claw Nebula;emision;Cas;349.015;60.0454;90.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-170;Pequeña Roseta;Little Rosette Nebula;emision;Cas;0.4266;64.6233;20.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-173;Fantasma de la Ópera;Phantom of the Opera Nebula;emision;Cas;5.4663;61.7381;30.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-174;Nebulosa de la Rosa de San Valentín;PK 120+18.1|Valentine Rose Nebula;planetaria;Cep;356.2595;80.9499;15.0;13.0;;14.74;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+Sh2-188;Nebulosa del Camarón;PK 128-04.1|Shrimp Nebula|Simeis 22;planetaria;Cas;22.638;58.4141;10.0;3.0;48;17.447;"Catálogo DSO de Stellarium 3.23 (planetarias PK); ángulo: medido en DSS (cielo/)"
+Sh2-216;;PK 158+00.1;planetaria;Per;70.8386;46.7016;80.0;;;12.87;"Posición: Stellarium 3.23; tamaño: Sharpless 1959, VizieR VII/20"
+Sh2-221;HB 9;SNR G160.9+02.6;remanente;Aur;75.25;46.6667;140.0;120.0;;;Green 2019, VizieR VII/284
+Sh2-224;;SNR G166.0+04.3|VRO 42.05.01;remanente;Aur;81.625;42.9333;55.0;35.0;;;Green 2019, VizieR VII/284
+Sh2-232;;;emision;Aur;85.6112;36.2008;40.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-235;;;emision;Aur;85.2558;35.8542;10.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-240;Nebulosa del Espagueti;Simeis 147|S147|SNR G180.0-01.7|Spaghetti Nebula;remanente;Tau;84.75;27.8333;180.0;;;;Green 2019, VizieR VII/284
+Sh2-245;Bucle de Eridano;Eridanus Loop|Fishhook Nebula;emision;Tau;60.6394;4.1285;720.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-249;;LBN 843;emision;Gem;95.2427;23.0898;80.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-261;Nebulosa de Lower;Lower's Nebula;emision;Ori;92.2384;15.8019;45.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-263;;vdB 38;reflexion;Ori;80.4315;8.4286;28.0;;;;van den Bergh 1966, VizieR VII/21 (doble del radio máximo)
+Sh2-264;Nebulosa del Pez Ángel;Anillo de Lambda Orionis|Angelfish Nebula|Lambda Orionis Ring;emision;Ori;83.8023;9.9334;390.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-274;Nebulosa de Medusa;Abell 21|PK 205+14.1|Medusa Nebula;planetaria;Gem;112.2612;13.2468;8.0;;;15.99;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+Sh2-276;Bucle de Barnard;Barnard's Loop;emision;Ori;81.8672;-3.9653;1200.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-284;;;emision;Mon;101.2585;0.2308;80.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-290;;Abell 31|PK 219+31.1;planetaria;Cnc;133.5548;8.8981;17.0;;;15.544;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+Sh2-301;;RCW 6|Gum 5;emision;CMa;107.4536;-18.4785;9.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-302;Nebulosa del Muñeco de Nieve;RCW 7|Gum 6|Snowman Nebula;emision;Pup;112.9246;-16.9785;21.0;;;;Sharpless 1959, VizieR VII/20
+Sh2-308;Nebulosa del Delfín;RCW 11|Dolphin Head Nebula;emision;CMa;103.5406;-23.9421;35.0;;;;Sharpless 1959, VizieR VII/20
+RCW 27;;Gum 14;emision;Vel;129.5831;-40.3765;100.0;;;;Rodgers y otros 1960, VizieR VII/216
+RCW 32;;Gum 15;emision;Vel;131.2064;-41.3326;27.0;;;;Rodgers y otros 1960, VizieR VII/216
+RCW 36;;Gum 20;emision;Vel;134.8265;-43.7455;12.0;6.0;113;;"Rodgers y otros 1960, VizieR VII/216; ángulo: medido en DSS (cielo/)"
+RCW 38;;;emision;Vel;134.8003;-47.4621;40.0;;;;Rodgers y otros 1960, VizieR VII/216
+RCW 40;;Gum 25;emision;Vel;135.6695;-48.6484;8.0;;;;Rodgers y otros 1960, VizieR VII/216
+RCW 58;;;emision;Car;166.5716;-65.5705;7.0;;;;Rodgers y otros 1960, VizieR VII/216
+RCW 79;;Gum 48c;emision;Cen;204.9799;-61.7533;9.0;5.0;;;Rodgers y otros 1960, VizieR VII/216
+RCW 86;;SNR G315.4-02.3|MSH 14-63|SN 185;remanente;Cir;220.75;-62.5;42.0;;;;Green 2019, VizieR VII/284
+RCW 98;Nebulosa del Grano de Café;Gum 49|Coffee Bean Nebula;emision;Nor;238.8489;-54.6461;6.0;5.0;;;Rodgers y otros 1960, VizieR VII/216
+RCW 104;;;emision;Nor;246.0088;-51.5153;20.0;;;;Rodgers y otros 1960, VizieR VII/216
+RCW 114;Corazón del Dragón;SNR G343.0-06.0|Dragon's Heart Nebula;remanente;Ara;261.25;-46.5;250.0;;;;Green 2019, VizieR VII/284
+RCW 120;;Gum 58|Sh2-3;emision;Sco;258.1066;-38.4594;6.0;;;;Rodgers y otros 1960, VizieR VII/216
+SNR G74.0-8.5;Nebulosa del Velo (completa);Lazo del Cisne|Sh2-103|W78|Triángulo de Pickering|NGC 6974|NGC 6979|Cygnus Loop|Veil Nebula|Pickering's Triangle;remanente;Cyg;312.75;30.6667;230.0;160.0;;;Green 2019, VizieR VII/284
+SNR G65.3+5.7;;Sh2-91;remanente;Cyg;293.25;31.1667;310.0;240.0;;;Green 2019, VizieR VII/284
+SNR G82.2+5.3;;W63;remanente;Cyg;304.75;45.5;95.0;65.0;;;Green 2019, VizieR VII/284
+SNR G111.7-2.1;Casiopea A;Cassiopeia A|3C 461;remanente;Cas;350.8583;58.8;5.0;;;;Green 2019, VizieR VII/284
+SNR G116.9+0.2;CTB 1;Abell 85|Medulla Nebula;remanente;Cas;359.7917;62.4333;34.0;;;;Green 2019, VizieR VII/284
+SNR G119.5+10.2;CTA 1;;remanente;Cep;1.6667;72.75;90.0;;;;Green 2019, VizieR VII/284
+SNR G132.7+1.3;HB 3;;remanente;Cas;34.4167;62.75;80.0;;;;Green 2019, VizieR VII/284
+SNR G205.5+0.5;Bucle de Monoceros;Monoceros Loop;remanente;Mon;99.75;6.5;220.0;;;;Green 2019, VizieR VII/284
+SNR G260.4-3.4;Puppis A;;remanente;Pup;125.5417;-43.0;60.0;50.0;;;Green 2019, VizieR VII/284
+SNR G263.9-3.3;Remanente de Vela;Vela XYZ|Gum 16|Vela Supernova Remnant;remanente;Vel;128.5;-45.8333;255.0;;;;Green 2019, VizieR VII/284
+SNR G327.6+14.6;Supernova de 1006;SN 1006;remanente;Cen;225.7083;-41.9333;30.0;;;;Green 2019, VizieR VII/284
+B 18;Nube de Kutner;Barnard 18|Kutner's Cloud;oscura;Tau;67.8054;24.3568;60.0;;;;Barnard 1927, VizieR VII/220A
+B 22;Nube Oscura de Tauro;Barnard 22|Taurus Dark Cloud;oscura;Tau;69.6661;26.0527;120.0;;;;Barnard 1927, VizieR VII/220A
+B 30;;Barnard 30;oscura;Ori;82.5687;12.7673;67.0;;;;Barnard 1927, VizieR VII/220A
+B 35;;Barnard 35;oscura;Ori;86.3777;9.0543;15.0;;;;Barnard 1927, VizieR VII/220A
+B 59;Boquilla de la Pipa;Barnard 59|LDN 1746|Pipe Nebula;oscura;Oph;257.8484;-27.4914;60.0;;;;Barnard 1927, VizieR VII/220A
+LDN 1773;Nebulosa de la Pipa (caña);B 65|B 66|B 67|Barnard 67|Pipe Nebula;oscura;Oph;260.315;-26.966;154;33;81;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+B 78;Nebulosa de la Pipa (cazoleta);Barnard 78|LDN 42|Pipe Nebula;oscura;Oph;263.1806;-25.5943;180.0;;;;Barnard 1927, VizieR VII/220A
+B 68;;Barnard 68|LDN 57;oscura;Oph;260.652;-23.7911;4.0;;;;Barnard 1927, VizieR VII/220A
+B 72;Nebulosa de la Serpiente;Barnard 72|LDN 66|Snake Nebula;oscura;Oph;261.058;-23.598;33;17;99;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+B 86;Mancha de Tinta;Barnard 86|LDN 93|Ink Spot Nebula;oscura;Sgr;270.7565;-27.8694;5.0;;;;Barnard 1927, VizieR VII/220A
+B 92;;Barnard 92|LDN 323;oscura;Sgr;273.8968;-18.2305;12.0;;;;Barnard 1927, VizieR VII/220A
+B 138;Lagarto Negro;Barnard 138|Black Lizard Nebula;oscura;Aql;289.0998;0.2185;180.0;;;;Barnard 1927, VizieR VII/220A
+B 143;Nebulosa E de Barnard;B 142|Barnard 142|Barnard 143|LDN 688|LDN 694|E Nebula|Barnard's E;oscura;Aql;295.03;10.77;45;;;;"Designación: Barnard 1927, VizieR VII/220A; posición y tamaño: medido en DSS (cielo/)"
+B 144;Pez en la Bandeja;Barnard 144|Fish on the Platter;oscura;Cyg;299.6725;35.3383;270.0;;;;Barnard 1927, VizieR VII/220A
+B 150;Nebulosa del Caballito de Mar;Barnard 150|LDN 1082|Seahorse Nebula;oscura;Cep;312.658;60.169;77;18;57;;"Designación: Barnard 1927, VizieR VII/220A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+B 168;;Barnard 168|LDN 1055;oscura;Cyg;327.125;47.473;94;15;104;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+B 171;;Barnard 169|Barnard 170|Barnard 171|B 169|B 170;oscura;Cep;330.3285;58.8682;91.0;;;;Barnard 1927, VizieR VII/220A
+LDN 1495;;B 7|B 10|B 209|B 211|B 213|Barnard 213;oscura;Tau;64.5213;27.6214;109.2;;;;Lynds 1962, VizieR VII/7A (diámetro equivalente al área)
+B 228;Nebulosa del Lobo Oscuro;Barnard 228|Lupus 1|Dark Wolf Nebula;oscura;Lup;236.2413;-34.5134;240.0;;;;Barnard 1927, VizieR VII/220A
+B 343;;Barnard 343|LDN 880;oscura;Cyg;303.3586;40.277;13.0;;;;Barnard 1927, VizieR VII/220A
+LDN 43;Murciélago Cósmico;Cosmic Bat Nebula;oscura;Oph;248.613;-15.782;24;6;72;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LDN 183;;LDN 134N;oscura;Ser;238.4785;-3.1469;33.2;;;;Lynds 1962, VizieR VII/7A (diámetro equivalente al área)
+LDN 673;;;oscura;Aql;290.227;11.2;54;25;159;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LDN 906;Saco de Carbón del Norte;B 348|Northern Coalsack;oscura;Cyg;309.1954;42.175;268.9;;;;Lynds 1962, VizieR VII/7A (diámetro equivalente al área)
+LDN 935;Golfo de México;Gulf of Mexico;oscura;Cyg;314.199;43.8599;101.6;;;;Lynds 1962, VizieR VII/7A (diámetro equivalente al área)
+LDN 1235;Nebulosa del Tiburón;vdB 149|vdB 150|Shark Nebula;oscura;Cep;332.81;73.231;52;;;;Envolvente de LDN 1235 (VizieR VII/7A), vdB 149 y vdB 150 (VII/21)
+LDN 1251;Nebulosa del Pez Podrido;Rotten Fish Nebula;oscura;Cep;338.459;75.254;53;21;88;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LDN 1622;Nebulosa del Hombre del Saco;Boogeyman Nebula;oscura;Ori;88.65;1.848;33;15;38;;"Designación: Lynds 1962, VizieR VII/7A; posición, tamaño y ángulo: medido en DSS (cielo/)"
+DCld 301.0-8.6;Garabato Oscuro;Sandqvist 149|Dark Doodad;oscura;Mus;186.5;-71.849;130;12;27;;"Designación: Hartley y otros 1986, VizieR VII/191; posición, tamaño y ángulo: medido en DSS (cielo/)"
+DCld 297.2-15.6;Nube de Camaleón I;Chamaeleon I;oscura;Cha;166.7016;-77.3008;100.0;45.0;;;Hartley y otros 1986, VizieR VII/191
+DCld 359.8-17.9;Nube de la Corona Austral;Corona Australis Cloud;oscura;CrA;285.5482;-37.0624;110.0;28.0;;;Hartley y otros 1986, VizieR VII/191
+DCld 339.7+9.2;Lupus 3;Lupus III;oscura;Sco;242.5278;-39.1036;22.0;9.0;93;;"Hartley y otros 1986, VizieR VII/191; ángulo: medido en DSS (cielo/)"
+LBN 406;Nebulosa Draco;Draco Nebula;reflexion;Dra;251.252;60.295;99;30;121;;"Designación: Lynds 1965, VizieR VII/9; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LBN 437;Nebulosa del Gecko;Gecko Nebula;reflexion;Lac;337.98;40.68;70;30;74;;"Designación: Lynds 1965, VizieR VII/9; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LBN 438;;;reflexion;Lac;340.271;37.771;27;5;174;;"Designación: Lynds 1965, VizieR VII/9; posición, tamaño y ángulo: medido en DSS (cielo/)"
+vdB 142;Trompa de Elefante;IC 1396A|LBN 452|Elephant's Trunk Nebula;emision;Cep;323.958;57.478;21;5;73;;"Designación: Lynds 1965, VizieR VII/9; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LBN 534;;DG 191;reflexion;And;354.86;48.72;87;11;44;;"Designación: Lynds 1965, VizieR VII/9; posición, tamaño y ángulo: medido en DSS (cielo/)"
+LBN 552;;LDN 1228;reflexion;Cep;314.4154;78.612;35.0;10.0;;;Lynds 1965, VizieR VII/9
+LBN 777;Nebulosa del Águila Bebé;DG 26|B 207|Baby Eagle Nebula|Vulture Head Nebula;reflexion;Tau;61.2609;26.3854;20.0;18.0;;;Lynds 1965, VizieR VII/9
+vdB 14;;;reflexion;Cam;52.2672;59.9403;46.0;;;;van den Bergh 1966, VizieR VII/21 (doble del radio máximo)
+vdB 15;;Ced 14;reflexion;Cam;52.4781;58.8787;54.0;;;;van den Bergh 1966, VizieR VII/21 (doble del radio máximo)
+vdB 152;Cueva del Lobo;B 175|LDN 1217|Ced 201|Wolf's Cave Nebula;reflexion;Cep;333.3522;70.2514;13.6;;;;van den Bergh 1966, VizieR VII/21 (doble del radio máximo)
+PK 215-30.1;;Abell 7;planetaria;Lep;75.7814;-15.6063;12.7;;;15.495;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 217+14.1;;Abell 24;planetaria;CMi;117.9065;3.0058;5.9;;;17.18;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 238+34.1;Nebulosa del Anillo de Diamante;Abell 33|Diamond Ring Nebula;planetaria;Hya;144.7878;-2.8089;4.5;;;15.54;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 303+40.1;;Abell 35|Sh2-313;planetaria;Hya;193.3866;-22.8729;12.0;;;9.69;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 47+42.1;;Abell 39;planetaria;Her;246.8905;27.9093;2.9;;;15.6;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 104-29.1;Jones 1;Jn 1|Pegasus 1;planetaria;Peg;353.9722;30.4684;5.5;;;15.62;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 164+31.1;Nebulosa de los Auriculares;Jones-Emberson 1|JE 1|Headphone Nebula;planetaria;Lyn;119.4651;53.4214;6.3;;;17.128;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+PK 329+2.1;Nebulosa del Anillo Fino;Shapley 1|Sp 1|Fine Ring Nebula;planetaria;Nor;237.9206;-51.5246;1.0;;;;Catálogo DSO de Stellarium 3.23 (planetarias PK)
+Cr 70;Cinturón de Orión;Collinder 70|Orion's Belt;abierto;Ori;83.9;-1.0833;140.0;;;0.6;Catálogo DSO de Stellarium 3.23
+Cr 69;Cúmulo de Lambda Orionis;Collinder 69|Lambda Orionis Cluster;abierto;Ori;83.87;9.9411;70.0;;;2.8;Catálogo DSO de Stellarium 3.23
+Cr 121;;Collinder 121;abierto;CMa;103.55;-24.6333;50.0;;;2.6;Catálogo DSO de Stellarium 3.23
+Cr 135;Cúmulo de Pi Puppis;Collinder 135|Pi Puppis Cluster;abierto;Pup;109.325;-36.8333;50.0;;;2.1;Catálogo DSO de Stellarium 3.23
+Cr 140;;Collinder 140|Tuft in the Tail of the Dog;abierto;CMa;110.975;-32.2;42.0;;;3.5;Catálogo DSO de Stellarium 3.23
+Mel 20;Cúmulo de Alfa Persei;Collinder 39|Melotte 20|Alpha Persei Cluster;abierto;Per;51.675;48.8;300.0;;;1.2;Catálogo DSO de Stellarium 3.23
+Tr 2;;Trumpler 2|Cr 29;abierto;Per;39.325;55.9833;20.0;;;5.9;Catálogo DSO de Stellarium 3.23
+Tr 24;;Trumpler 24;abierto;Sco;254.25;-40.6667;60.0;;;8.6;Catálogo DSO de Stellarium 3.23
+Sh2-254;;Sh2-255|IC 2162|Sh2-256|Sh2-257|Sh2-258;emision;Ori;93.2263;17.9724;29;;;;Sharpless 1959, VizieR VII/20, envolvente de Sh2-254 a 258
+CG 4;Mano de Dios;Glóbulo cometario CG 4|DCld 259.4-12.7|God's Hand;oscura;Pup;113.346;-46.988;26;8;71;;"Designación: SIMBAD (Dutra y Bica 2002 da 22x7); posición, tamaño y ángulo: medido en DSS (cielo/)"

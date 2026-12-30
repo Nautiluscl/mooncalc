@@ -6,7 +6,7 @@ import { LATITUD, LONGITUD_DISTANCIA } from "./tablas.js";
 
 const { PI, sin, cos, asin, acos, atan2, abs, min, max, sqrt } = Math;
 const TAU = 2 * PI;
-const RAD = PI / 180;
+export const RAD = PI / 180;
 const DIA = 86400000;
 
 const MS_J2000 = Date.UTC(2000, 0, 1, 12);
@@ -18,8 +18,8 @@ const RADIO_ECUATORIAL = 6378.14;
 const REFRACCION = (34 / 60) * RAD;
 const SEMIDIAMETRO_POR_PARALAJE = 0.2725;
 
-const modulo = (x, n) => ((x % n) + n) % n;
-const siglosTT = (ms) => (ms + DELTA_T - MS_J2000) / DIA / 36525;
+export const modulo = (x, n) => ((x % n) + n) % n;
+export const siglosTT = (ms) => (ms + DELTA_T - MS_J2000) / DIA / 36525;
 
 // Nutación abreviada (cap. 22), en radianes.
 function nutacion(t) {
@@ -38,7 +38,7 @@ function nutacion(t) {
 }
 
 // Tiempo sidéreo aparente en Greenwich (cap. 12), en radianes.
-function sidereo(ms, nut) {
+export function sidereo(ms, nut) {
   const dias = (ms - MS_J2000) / DIA;
   const t = dias / 36525;
   const medio =
@@ -109,8 +109,21 @@ function posicionLuna(t, nut) {
   return p;
 }
 
-// Altura geocéntrica, sin refracción ni paralaje, y acimut desde el norte
-// hacia el este. `sitio` tiene latitud y longitud en grados.
+// Altura geométrica y acimut desde el norte hacia el este, en radianes, de un
+// punto con ascensión recta y declinación de la fecha; `sid` es el tiempo
+// sidéreo en Greenwich. `sitio` tiene latitud y longitud en grados.
+export function horizontales(sitio, ascension, senDec, cosDec, sid) {
+  const horario = sid + sitio.longitud * RAD - ascension;
+  const senLat = sin(sitio.latitud * RAD);
+  const cosLat = cos(sitio.latitud * RAD);
+  const cosH = cos(horario);
+  return {
+    altura: asin(max(-1, min(1, senLat * senDec + cosLat * cosDec * cosH))),
+    acimut: atan2(-cosDec * sin(horario), senDec * cosLat - cosDec * cosH * senLat),
+  };
+}
+
+// Altura geocéntrica, sin refracción ni paralaje, y acimut del Sol o la Luna.
 function direccion(sitio, p, ms, nut) {
   const senEps = sin(nut.oblicuidad);
   const cosEps = cos(nut.oblicuidad);
@@ -120,14 +133,7 @@ function direccion(sitio, p, ms, nut) {
   const ascension = atan2(senL * cosEps - (senB / cosB) * senEps, cos(p.longitud));
   const senDec = senB * cosEps + cosB * senEps * senL;
   const cosDec = sqrt(max(0, 1 - senDec * senDec));
-  const horario = sidereo(ms, nut) + sitio.longitud * RAD - ascension;
-  const senLat = sin(sitio.latitud * RAD);
-  const cosLat = cos(sitio.latitud * RAD);
-  const cosH = cos(horario);
-  return {
-    altura: asin(max(-1, min(1, senLat * senDec + cosLat * cosDec * cosH))),
-    acimut: atan2(-cosDec * sin(horario), senDec * cosLat - cosDec * cosH * senLat),
-  };
+  return horizontales(sitio, ascension, senDec, cosDec, sidereo(ms, nut));
 }
 
 // Grados bloqueados hacia un acimut en grados; entre puntos cardinales se
@@ -143,7 +149,15 @@ export function bloqueo(horizonte, acimut) {
 // Refracción (Bennett) para una altura aparente en grados, ajustada para dar
 // 34′ en el horizonte.
 const bennett = (g) => 1 / Math.tan((g + 7.31 / (g + 4.4)) * RAD);
-const refraccion = (g) => (REFRACCION * bennett(g)) / bennett(0);
+export const refraccion = (g) => (REFRACCION * bennett(g)) / bennett(0);
+
+// Altura aparente en grados a partir de la geométrica en radianes. Bajo el
+// horizonte se mantienen los 34′: ahí la fórmula deja de valer.
+export function alturaAparente(altura) {
+  let g = altura / RAD;
+  for (let i = 0; i < 5; i++) g = (altura + refraccion(max(0, g))) / RAD;
+  return g;
+}
 
 // Altura del borde superior de la Luna sobre el horizonte local, exacta al
 // cruzar el cero. Con horizonte plano es la definición del USNO.
@@ -160,12 +174,27 @@ export function lunaSobreHorizonte(sitio, ms) {
   );
 }
 
-// Altura del centro del Sol sobre −18°: negativa en la noche astronómica.
-function solSobreCrepusculo(sitio, ms) {
+// Centro de la Luna visto desde el lugar, sin refracción, en radianes.
+export function lunaTopocentrica(sitio, ms) {
   const t = siglosTT(ms);
   const nut = nutacion(t);
-  return direccion(sitio, posicionSol(t, nut), ms, nut).altura + 18 * RAD;
+  const p = posicionLuna(t, nut);
+  const { altura, acimut } = direccion(sitio, p, ms, nut);
+  return {
+    altura: atan2(sin(altura) - RADIO_ECUATORIAL / p.distancia, cos(altura)),
+    acimut,
+  };
 }
+
+// Altura geométrica del centro del Sol, en radianes.
+export function alturaSol(sitio, ms) {
+  const t = siglosTT(ms);
+  const nut = nutacion(t);
+  return direccion(sitio, posicionSol(t, nut), ms, nut).altura;
+}
+
+// Altura del centro del Sol sobre −18°: negativa en la noche astronómica.
+const solSobreCrepusculo = (sitio, ms) => alturaSol(sitio, ms) + 18 * RAD;
 
 // Fase (cap. 48): fracción iluminada y elongación en grados de 0 a 360.
 export function fase(ms) {
@@ -196,7 +225,7 @@ export function nombreFase({ elongacion }) {
   return "Luna menguante";
 }
 
-const PASO = 600000;
+export const PASO = 600000;
 const TOLERANCIA = 100;
 
 function bisecar(f, a, b) {
@@ -269,7 +298,7 @@ export function buscarCruces(f, inicio, fin) {
 }
 
 // Tramos en que la función es negativa, a partir de sus cruces.
-function tramosNegativos({ empiezaNegativa, cruces }, inicio, fin) {
+export function tramosNegativos({ empiezaNegativa, cruces }, inicio, fin) {
   const tramos = [];
   let desde = empiezaNegativa ? inicio : null;
   for (const { ms, sube } of cruces) {
@@ -283,14 +312,14 @@ function tramosNegativos({ empiezaNegativa, cruces }, inicio, fin) {
   return tramos;
 }
 
-const interseccion = (a, b) =>
+export const interseccion = (a, b) =>
   a.flatMap((x) =>
     b
       .map((y) => ({ inicio: max(x.inicio, y.inicio), fin: min(x.fin, y.fin) }))
       .filter((t) => t.inicio < t.fin),
   );
 
-const horas = (tramos) => tramos.reduce((s, t) => s + (t.fin - t.inicio), 0) / 3600000;
+export const horas = (tramos) => tramos.reduce((s, t) => s + (t.fin - t.inicio), 0) / 3600000;
 
 export const crucesLuna = (sitio, inicio, fin) =>
   buscarCruces((t) => lunaSobreHorizonte(sitio, t), inicio, fin).cruces;

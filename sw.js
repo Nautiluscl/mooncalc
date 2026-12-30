@@ -1,12 +1,14 @@
 // Permite abrir Mooncalc sin internet o con mala señal: los archivos salen de una
 // copia completa guardada en el dispositivo. Al publicar cambios hay que ejecutar
 // `npm run version`, que cambia el nombre de la copia; el navegador la descarga
-// entera y la usa en la siguiente visita.
+// entera y la usa en la siguiente visita. Las fotos del cielo no se incluyen por
+// su tamaño.
 
-const COPIA = "mooncalc-a2b0d8470d";
+const COPIA = "mooncalc-1c1dc3ec07";
 const ARCHIVOS = [
   "./", "estilo.css", "tema.js", "app.js", "astro.js", "tablas.js", "fechas.js", "planificador.js",
-  "config.js", "manifest.webmanifest", "iconos/mooncalc.svg", "iconos/icono-192.png",
+  "config.js", "dom.js", "equipo.js", "buscador.js", "catalogo.js", "objetos.js", "optica.js", "grafico.js",
+  "encuadre.js", "manifest.webmanifest", "iconos/mooncalc.svg", "iconos/icono-192.png",
 ];
 
 self.addEventListener("install", (e) => {

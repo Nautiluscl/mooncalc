@@ -1,0 +1,8 @@
+*
+!index.html
+!manifest.webmanifest
+!estilo.css
+!nginx.conf
+!*.js
+!iconos/
+!miniaturas/

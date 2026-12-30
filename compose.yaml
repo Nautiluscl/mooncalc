@@ -1,0 +1,6 @@
+services:
+  mooncalc:
+    build: .
+    ports: ["127.0.0.1:8090:80"]
+    volumes: ["./cielo:/usr/share/nginx/html/cielo:ro"]
+    restart: unless-stopped
